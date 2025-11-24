@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DanielTSemana6.MainPage"
+             Title="Estudiantes">
+
+    <VerticalStackLayout Padding="15" Spacing="10">
+
+        <Label Text="Listado de Estudiantes"
+               FontSize="24"
+               HorizontalOptions="Center" />
+
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="Nuevo"
+                    BackgroundColor="#2196F3"
+                    TextColor="White"
+                    Clicked="OnNuevoClick" />
+
+            <Button Text="Editar"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    Clicked="OnEditarClick" />
+
+            <Button Text="Eliminar"
+                    BackgroundColor="#F44336"
+                    TextColor="White"
+                    Clicked="OnEliminarClick" />
+        </HorizontalStackLayout>
+
+        <!-- Encabezados -->
+        <Grid ColumnDefinitions="*,*,*,*"
+              Padding="5"
+              BackgroundColor="#EEEEEE">
+            <Label Text="Código" FontAttributes="Bold" Grid.Column="0" />
+            <Label Text="Nombre" FontAttributes="Bold" Grid.Column="1" />
+            <Label Text="Apellido" FontAttributes="Bold" Grid.Column="2" />
+            <Label Text="Edad" FontAttributes="Bold" Grid.Column="3" />
+        </Grid>
+
+        <!-- Lista -->
+        <CollectionView x:Name="EstudiantesCollection"
+                        SelectionMode="Single"
+                        SelectionChanged="OnSeleccionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,*,*,*"
+                          Padding="5"
+                          Margin="0,0,0,1"
+                          BackgroundColor="White">
+                        <Label Text="{Binding codigo}" Grid.Column="0" />
+                        <Label Text="{Binding nombre}" Grid.Column="1" />
+                        <Label Text="{Binding apellido}" Grid.Column="2" />
+                        <Label Text="{Binding edad}" Grid.Column="3" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
